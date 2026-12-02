@@ -5,173 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <title>Companhias Aéreas</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=local1">
+  <script src="./app.js?v=local1" defer></script>
 </head>
 <body>
-  <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
-    <form id="loginForm" class="login-card">
-      <h1 id="loginTitle">Acesso</h1>
-      <p class="description">Entre para consultar e editar as tabelas de companhias aéreas.</p>
-
-      <div class="form-field">
-        <label for="loginUsername">Usuário</label>
-        <input id="loginUsername" name="username" type="text" autocomplete="username" required autofocus>
-      </div>
-
-      <div class="form-field">
-        <label for="loginPassword">Senha</label>
-        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
-      </div>
-
-      <label class="remember-option" for="loginRemember">
-        <input id="loginRemember" name="remember" type="checkbox">
-        <span>Permanecer conectado neste dispositivo</span>
-      </label>
-
-      <button class="primary-button" type="submit">Entrar</button>
-      <p id="loginMessage" class="form-message" role="alert"></p>
-    </form>
-  </section>
-
-  <div id="app" hidden>
-    <div class="page-actions" aria-label="Ações da página">
-      <span id="syncStatus" class="sync-status" aria-live="polite">Dados compartilhados</span>
-
-      <button id="settingsButton" class="icon-button" type="button" aria-label="Configurações de acesso" title="Configurações de acesso">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.1A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3V9.6h.1A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.13.38.35.73.65 1 .3.27.68.4 1.05.4h.1v4h-.1c-.4 0-.77.14-1.05.4-.3.27-.52.62-.65 1Z"></path>
-        </svg>
-      </button>
-
-      <button id="cancelButton" class="action-button" type="button" hidden>Cancelar</button>
-
-      <button id="editButton" class="icon-button" type="button" aria-label="Editar tabelas" title="Editar tabelas">
-        <svg id="pencilIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-        </svg>
-        <svg id="checkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-          <path d="m5 12 4 4L19 6"></path>
-        </svg>
-      </button>
-    </div>
-
-    <aside id="migrationBanner" class="migration-banner" hidden>
-      <div>
-        <strong>Dados antigos encontrados neste navegador</strong>
-        <p>Importe-os uma única vez para que apareçam em todos os dispositivos.</p>
-      </div>
-      <div class="migration-actions">
-        <button id="dismissMigrationButton" class="secondary-button" type="button">Agora não</button>
-        <button id="importLocalButton" class="primary-button compact" type="button">Importar dados</button>
-      </div>
-    </aside>
-
-    <main class="tables-grid">
-      <section class="table-card" data-table="internacional">
-        <h2 class="table-title">INTERNACIONAL</h2>
-        <div class="table-toolbar">
-          <button class="add-row" type="button">+ Inserir linha</button>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>SIGLA 834</th>
-                <th>IBM</th>
-                <th>CIA AÉREA</th>
-                <th class="delete-heading" aria-label="Excluir"></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="empty-note">Nenhuma linha cadastrada. Clique no lápis e insira uma linha.</p>
-      </section>
-
-      <section class="table-card" data-table="nacional">
-        <h2 class="table-title">NACIONAL</h2>
-        <div class="table-toolbar">
-          <button class="add-row" type="button">+ Inserir linha</button>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>SIGLA 834</th>
-                <th>IBM</th>
-                <th>CIA AÉREA</th>
-                <th class="delete-heading" aria-label="Excluir"></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="empty-note">Nenhuma linha cadastrada. Clique no lápis e insira uma linha.</p>
-      </section>
-
-      <section class="table-card" data-table="executiva">
-        <h2 class="table-title">EXECUTIVA</h2>
-        <div class="table-toolbar">
-          <button class="add-row" type="button">+ Inserir linha</button>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>SIGLA 834</th>
-                <th>IBM</th>
-                <th>CIA AÉREA</th>
-                <th class="delete-heading" aria-label="Excluir"></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="empty-note">Nenhuma linha cadastrada. Clique no lápis e insira uma linha.</p>
-      </section>
-    </main>
+  <div class="page-actions">
+    <span id="syncStatus" class="sync-status is-working" role="status">Carregando IBMs…</span>
+    <button id="refreshButton" class="action-button" type="button">Atualizar</button>
   </div>
-
-  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
-    <form id="settingsForm" class="settings-card">
-      <h2 id="settingsTitle">Configurações de acesso</h2>
-      <p id="settingsDescription" class="description">A alteração valerá para todos os dispositivos.</p>
-
-      <div id="adminSettingsFields">
-        <div class="form-field">
-          <label for="settingsUsername">Novo usuário administrador</label>
-          <input id="settingsUsername" type="text" autocomplete="username" minlength="3" maxlength="60" required>
-        </div>
-
-        <div class="form-field">
-          <label for="currentPassword">Senha atual</label>
-          <input id="currentPassword" type="password" autocomplete="current-password" required>
-        </div>
-
-        <div class="form-field">
-          <label for="settingsPassword">Nova senha</label>
-          <input id="settingsPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
-        </div>
-
-        <div class="form-field">
-          <label for="settingsPasswordConfirm">Confirmar nova senha</label>
-          <input id="settingsPasswordConfirm" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
-        </div>
+  <noscript>Ative o JavaScript para consultar os IBMs.</noscript>
+  <main class="tables-grid" id="tables" hidden>
+    <section class="table-card" data-table="internacional">
+      <h2 class="table-title">INTERNACIONAL</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">SIGLA 834</th>
+              <th scope="col">IBM</th>
+              <th scope="col">CIA AÉREA</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
+      <p class="empty-note">Nenhuma linha nesta tabela.</p>
+    </section>
 
-      <p id="settingsMessage" class="form-message" role="alert"></p>
-
-      <div class="settings-actions">
-        <button id="logoutButton" class="danger-button" type="button">Sair</button>
-        <button id="closeSettingsButton" class="secondary-button" type="button">Cancelar</button>
-        <button id="settingsSaveButton" class="primary-button compact" type="submit">Salvar</button>
+    <section class="table-card" data-table="nacional">
+      <h2 class="table-title">NACIONAL</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">SIGLA 834</th>
+              <th scope="col">IBM</th>
+              <th scope="col">CIA AÉREA</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
-    </form>
-  </dialog>
+      <p class="empty-note">Nenhuma linha nesta tabela.</p>
+    </section>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <section class="table-card" data-table="executiva">
+      <h2 class="table-title">EXECUTIVA</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">SIGLA 834</th>
+              <th scope="col">IBM</th>
+              <th scope="col">CIA AÉREA</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty-note">Nenhuma linha nesta tabela.</p>
+    </section>
+  </main>
 </body>
 </html>
