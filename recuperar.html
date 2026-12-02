@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Recuperação local de IBMs</title>
+</head>
+<body>
+  <main>
+    <h1>Recuperação local de IBMs</h1>
+    <p id="status" role="status">Procurando uma cópia antiga neste navegador…</p>
+    <a id="download" hidden download="IBMs_recuperados.json">Baixar cópia encontrada</a>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      var status = document.getElementById("status");
+      try {
+        var old = JSON.parse(localStorage.getItem("companhias-aereas-tabelas-v1"));
+        if (!old || !Array.isArray(old.internacional) || !Array.isArray(old.nacional)) {
+          throw new Error();
+        }
+        function convert(rows) {
+          return rows.filter(Array.isArray).map(function (row) {
+            return {
+              sigla834: String(row[0] == null ? "" : row[0]).trim(),
+              ibm: String(row[1] == null ? "" : row[1]).trim(),
+              ciaAerea: String(row[2] == null ? "" : row[2]).trim()
+            };
+          }).filter(function (row) { return row.sigla834 || row.ibm || row.ciaAerea; });
+        }
+        var data = {
+          schemaVersion: 1,
+          internacional: convert(old.internacional),
+          nacional: convert(old.nacional),
+          executiva: convert(Array.isArray(old.executiva) ? old.executiva : [])
+        };
+        var count = data.internacional.length + data.nacional.length + data.executiva.length;
+        if (!count) throw new Error();
+        status.textContent = count + " linha(s) encontrada(s). Confira a cópia antes de usar.";
+        var link = document.getElementById("download");
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        link.hidden = false;
+      } catch (error) {
+        status.textContent = "Nenhuma cópia da versão antiga foi encontrada neste navegador.";
+      }
+    })();
+  </script>
+</body>
+</html>
