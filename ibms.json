@@ -23,7 +23,8 @@
     {"sigla834":"ATS-I","ibm":"1014954","ciaAerea":"ATLAS INTERNACIONAL"},
     {"sigla834":"EK-I","ibm":"1043168","ciaAerea":"EMIRATES INTERNACIONAL"},
     {"sigla834":"JAI","ibm":"1120367","ciaAerea":"Jet smart"},
-    {"sigla834":"CMA","ibm":"1120316","ciaAerea":"CMA CARGO"}
+    {"sigla834":"CMA","ibm":"1120316","ciaAerea":"CMA CARGO"},
+    {"sigla834":"AEGI","ibm":"1040842","ciaAerea":"AEG Internacional"}
   ],
   "nacional": [
     {"sigla834":"TUN","ibm":"100021","ciaAerea":"ABSA NACIONAL"},
@@ -39,7 +40,9 @@
     {"sigla834":"QRN","ibm":"1055769","ciaAerea":"QATAR NACIONAL"},
     {"sigla834":"BO-N","ibm":"1089537","ciaAerea":"BOA NACIONAL"},
     {"sigla834":"ATS-N","ibm":"1045257","ciaAerea":"ATLAS NACIONAL"},
-    {"sigla834":"CMA","ibm":"1120754","ciaAerea":"CMA CARGO"}
+    {"sigla834":"CMA","ibm":"1120754","ciaAerea":"CMA CARGO"},
+    {"sigla834":"AEGN","ibm":"1058966","ciaAerea":"AEG Nacional"},
+    {"sigla834":"JAN","ibm":"1121035","ciaAerea":"Jet Smart Nacional"}
   ],
   "executiva": [
     {"sigla834":"WFS-I","ibm":"0225282","ciaAerea":"WFS"},
